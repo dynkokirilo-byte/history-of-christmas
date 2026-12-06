@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The History of Christmas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,600..900,100&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a festive school project, warm and playful, easy English (A2)
+   IDEA a Christmas card night that turns into a garland of lights, one bulb for each date
+   PICTURE a wide snowy night: village and church, a big lit tree, snowman, Star of Bethlehem, Santa's sleigh
+   COLOUR pine night #0b2620, snow #f3f6f2, berry red #c4243a, candle gold #f2c14e
+   TYPE Fraunces soft (old Christmas card lettering) + Nunito
+   LAYOUT title + countdown across the top, scene full width under it; garland timeline, gift tags, quiz; phone stacks */
+:root{color-scheme:dark;--night:#0b2620;--night2:#123a30;--line:#24584a;--cream:#f6f1e7;--mute:#bcd2c8;--snow:#f3f6f2;--ink:#0d2a23;--ink2:#4a665d;--red:#c4243a;--red2:#a3172a;--gold:#f2c14e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--night);color:var(--cream);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100;letter-spacing:-.02em}
+h2{font-weight:800;font-size:clamp(34px,4.6vw,52px);line-height:1.05;margin:0 0 12px;text-wrap:balance}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:6px 20px;flex-wrap:wrap;max-width:1240px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;font:700 21px Fraunces,Georgia,serif;text-decoration:none;min-height:44px}
+.logo svg{width:28px;height:28px}
+.links{display:flex;flex-wrap:wrap;gap:4px}
+.links a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;font-weight:800;color:var(--mute)}
+.links a:hover{color:var(--cream);background:var(--night2)}
+.hero{padding-bottom:30px}
+.hgrid{max-width:1240px;margin:clamp(18px,4vw,44px) auto 0;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px 48px;align-items:end}
+h1{font-weight:900;font-size:clamp(46px,6.8vw,92px);line-height:1;margin:0 0 18px;text-wrap:balance}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:34em;margin:0 0 24px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:0 20px;border-radius:999px;font:800 16px Nunito,sans-serif;border:2px solid transparent;cursor:pointer;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:20px;height:20px;flex:none}
+.red{background:var(--red);color:#fff}
+.gold{background:var(--gold);color:#2a2005}
+.ghost{background:transparent;color:var(--cream);border-color:#3f7565}
+.sm{min-height:44px;font-size:15px;padding:0 16px}
+.hint{margin:14px 0 0;font-size:15px;color:var(--mute)}
+.count{background:var(--night2);border:1px solid var(--line);border-radius:22px;padding:22px 24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:center}
+.num{font:900 clamp(68px,9vw,112px)/.9 Fraunces,Georgia,serif;color:var(--gold);grid-row:span 2;font-variation-settings:"SOFT" 100}
+.count b{font-size:20px;line-height:1.2;align-self:end}
+.count .when{color:var(--mute);font-size:15px;align-self:start}
+.adv{grid-column:1/-1;margin-top:14px}
+.adv p{margin:0 0 6px;font-size:14px;color:var(--mute)}
+.cells{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}
+.cells i{font:800 13px/26px Nunito,sans-serif;font-style:normal;text-align:center;border-radius:6px;border:1px solid #2f6656;color:var(--mute)}
+.cells i.f{background:var(--gold);border-color:var(--gold);color:#2a2005}
+.cells i.t{background:var(--red);border-color:var(--red);color:#fff}
+.scene{position:relative;height:clamp(270px,40vw,520px);cursor:pointer;overflow:hidden;background:linear-gradient(var(--night) 60%,var(--snow) 60%);margin-bottom:-1px}
+.scene svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tw{fill:#fff;animation:tw 3s ease-in-out infinite}
+.lt{animation:tw 1.6s ease-in-out infinite}
+.win{animation:win 4s ease-in-out infinite}
+.bstar{animation:pulse 3.2s ease-in-out infinite}
+.fly{animation:fly 22s linear infinite}
+.bob{animation:bob 1.4s ease-in-out infinite}
+.tstar{transition:transform .15s}
+.ding .tstar{transform:scale(1.4)}
+@keyframes tw{50%{opacity:.2}}
+@keyframes win{50%{opacity:.72}}
+@keyframes pulse{50%{transform:scale(1.16)}}
+@keyframes fly{0%{transform:translate(-1180px,20px)}55%,100%{transform:translate(1020px,-10px)}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.tlb{background:var(--snow);color:var(--ink)}
+.tlb :focus-visible{outline-color:var(--red)}
+.tlb .lead{color:var(--ink2)}
+.ua{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:800;color:#1d4a8a;background:#e6eefb;border-radius:999px;padding:3px 11px;margin-bottom:10px}
+.ua svg{width:18px;height:12px;border-radius:2px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px);background:var(--snow);border-block:1px solid #d6e2dc;scrollbar-width:thin}
+.chips a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:#fff;border:1px solid #cfddd6;font-weight:800;font-size:15px;text-decoration:none;color:var(--ink);white-space:nowrap}
+.chips a:hover{border-color:var(--red)}
+.chips a.act{background:var(--red);border-color:var(--red);color:#fff}
+.tl{position:relative;max-width:1120px;margin:0 auto;--p:0}
+.tl::before,.tl::after{content:"";position:absolute;top:0;left:calc(50% - 2px);width:4px;border-radius:2px}
+.tl::before{bottom:0;background:#cbd9d2}
+.tl::after{height:calc(var(--p)*100%);background:linear-gradient(var(--gold),var(--red))}
+.era{position:relative;z-index:1;text-align:center;margin:6px 0 30px}
+.era span{display:inline-block;background:var(--ink);color:var(--cream);font:700 19px/1.2 Fraunces,Georgia,serif;padding:11px 22px;border-radius:999px}
+.it{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 80px minmax(0,1fr);grid-template-areas:"dt b cd";align-items:start;margin-bottom:36px}
+.it.r{grid-template-areas:"cd b dt"}
+.dt{grid-area:dt;text-align:right;font:800 clamp(42px,5vw,66px)/1 Fraunces,Georgia,serif;color:var(--red);padding-top:14px;font-variation-settings:"SOFT" 100;letter-spacing:-.02em}
+.it.r .dt{text-align:left}
+.dt small{display:block;font:700 15px/1.4 Nunito,sans-serif;color:var(--ink2);letter-spacing:0;margin-top:8px}
+.bulb{grid-area:b;justify-self:center;position:relative;width:24px;height:32px;margin-top:24px;border-radius:50% 50% 50% 50%/42% 42% 58% 58%;background:radial-gradient(circle at 36% 40%,rgba(255,255,255,.75) 0 3px,transparent 4px),#c5d2cc;transform:rotate(var(--rot));transition:background .5s;z-index:1}
+.bulb::before{content:"";position:absolute;top:-9px;left:6px;width:12px;height:11px;border-radius:3px;background:#2b4a40}
+.bulb::after{content:"";position:absolute;inset:-24px;border-radius:50%;background:radial-gradient(circle,var(--c) 0,transparent 62%);opacity:0;transition:opacity .6s}
+.it.on .bulb{background:radial-gradient(circle at 36% 40%,rgba(255,255,255,.85) 0 3px,transparent 4px),var(--c)}
+.it.on .bulb::after{opacity:.6;animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{opacity:.22}}
+.cd{grid-area:cd;background:#fff;border:1px solid #d6e2dc;border-radius:18px;padding:20px 22px 18px;transition:transform .3s}
+.cd:hover{transform:translateY(-3px)}
+.it.on .cd{animation:pop .6s ease-out}
+@keyframes pop{from{transform:translateY(16px) scale(.98)}}
+.cd h3{font-weight:700;font-size:clamp(22px,2.2vw,26px);line-height:1.15;margin:0 0 8px}
+.cd p{margin:0 0 12px}
+.fact{display:flex;gap:10px;align-items:flex-start;background:#fdf1cf;border-radius:12px;padding:10px 14px;font-size:15.5px;line-height:1.5;color:#4a3a10}
+.fact svg{flex:none;width:18px;height:18px;margin-top:3px;fill:#d99a0b}
+.facts{background:var(--red2);color:#fff7ea}
+.facts .lead{color:#ffdcd6}
+.tags{max-width:1240px;margin:26px auto 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 26px}
+.tg{position:relative;padding-top:34px;transform:rotate(var(--r));transform-origin:50% 0;animation:sway 5s ease-in-out infinite;animation-delay:var(--dl)}
+.tg:hover{animation:swing 1.3s ease-in-out}
+@keyframes sway{0%,100%{transform:rotate(var(--r))}50%{transform:rotate(calc(var(--r)*-1))}}
+@keyframes swing{0%{transform:rotate(var(--r))}20%{transform:rotate(8deg)}45%{transform:rotate(-6deg)}70%{transform:rotate(3deg)}100%{transform:rotate(var(--r))}}
+.tg::before{content:"";position:absolute;left:calc(50% - 1px);top:0;width:2px;height:54px;background:#f2d79b;z-index:1}
+.tag{position:relative;background:#fff8ea;color:#3a1419;padding:34px 20px 22px;clip-path:polygon(calc(50% - 56px) 0,calc(50% + 56px) 0,100% 44px,100% 100%,0 100%,0 44px)}
+.tag::before{content:"";position:absolute;top:12px;left:calc(50% - 8px);width:16px;height:16px;border-radius:50%;background:var(--red2);box-shadow:0 0 0 3px var(--gold)}
+.tag b{display:block;font:800 30px/1.1 Fraunces,Georgia,serif;color:var(--red);margin:14px 0 8px;text-align:center;font-variation-settings:"SOFT" 100}
+.tag p{margin:0;font-size:16px;line-height:1.55}
+.qhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
+.qhead .lead{margin:0}
+.score{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.sc{font:800 30px Fraunces,Georgia,serif;color:var(--gold);white-space:nowrap}
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:26px}
+.q{background:var(--night2);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.q h3{font-size:21px;line-height:1.25;margin:0 0 6px;font-weight:700}
+.op{display:block;width:100%;text-align:left;min-height:46px;margin-top:8px;padding:10px 14px;border-radius:12px;border:1.5px solid #3a6d5f;background:transparent;color:var(--cream);font:700 16px Nunito,sans-serif;cursor:pointer}
+.op:hover:not(:disabled){background:#1a4a3e}
+.op:disabled{cursor:default}
+.op.ok{background:#21784c;border-color:#4cc283;color:#fff}
+.op.no{background:#9e1f30;border-color:#e2566a;color:#fff}
+.op.dim{opacity:.5}
+.ex{margin:10px 0 0;color:var(--mute);font-size:15.5px}
+.ex:empty{display:none}
+.final{margin:22px 0 0;font:700 24px/1.3 Fraunces,Georgia,serif;color:var(--gold)}
+.final:empty{display:none}
+.foot{background:#071c17;color:var(--mute)}
+.fgrid{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 40px;align-items:end}
+.big{font:800 clamp(30px,4vw,46px)/1.1 Fraunces,Georgia,serif;color:var(--cream);margin:0 0 8px;font-variation-settings:"SOFT" 100}
+.foot p{margin:0}
+.foot details{max-width:1240px;margin:26px auto 0;font-size:15px}
+.foot summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:800;color:var(--cream)}
+.foot ul{margin:6px 0 0;padding-left:20px}
+.foot li a{overflow-wrap:anywhere}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+@media(max-width:1000px){.tags{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:900px){.chips{position:sticky;top:0;z-index:5}}
+@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.qs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){
+.tl::before,.tl::after{left:15px}
+.it,.it.r{grid-template-columns:34px minmax(0,1fr);grid-template-areas:"b dt" "b cd";column-gap:10px;margin-bottom:30px}
+.dt,.it.r .dt{text-align:left;padding:2px 0 10px;font-size:42px}
+.dt small{display:inline;margin:0 0 0 10px}
+.bulb{margin-top:12px}
+.era{text-align:left}
+.era span{font-size:17px;padding:9px 16px}
+.cd{padding:16px 16px 14px}
+}
+@media(max-width:560px){.tags{grid-template-columns:minmax(0,1fr);gap:30px}.tg{max-width:420px;margin:0 auto;width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero band" id="top">
+  <nav class="nav" aria-label="Main">
+    <a class="logo" href="#top"><svg viewBox="-24 -24 48 48" aria-hidden="true"><polygon fill="#f2c14e" points="0,-22 5.3,-7.3 20.9,-6.8 8.6,2.8 12.9,17.8 0,9 -12.9,17.8 -8.6,2.8 -20.9,-6.8 -5.3,-7.3"/></svg>Christmas through time</a>
+    <div class="links"><a href="#timeline">Timeline</a><a href="#facts">Fun facts</a><a href="#quiz">Quiz</a></div>
+  </nav>
+  <div class="hgrid">
+    <div>
+      <h1>The History of Christmas</h1>
+      <p class="lead">How did a winter festival in old Rome become the Christmas we know? Here are 20 important dates, from ancient times to Christmas in Ukraine today.</p>
+      <div class="btns">
+        <a class="btn red" href="#timeline">Start the journey</a>
+        <button type="button" class="btn gold" id="bells" data-bells data-t="Play “Shchedryk”"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5a1.5 1.5 0 0 1 1.5 1.5v.7A6 6 0 0 1 18 10.5V14l2 3H4l2-3v-3.5a6 6 0 0 1 4.5-5.8V4A1.5 1.5 0 0 1 12 2.5z"/><circle cx="12" cy="19.5" r="2.2"/></svg><span>Play “Shchedryk”</span></button>
+        <button type="button" class="btn ghost" id="snowBtn"><svg viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M0-10V10M-8.7-5 8.7 5M-8.7 5 8.7-5"/></svg><span>Snow: on</span></button>
+      </div>
+      <p class="hint">Tip: click the winter picture below for a little magic.</p>
+    </div>
+    <div class="count" aria-live="polite">
+      <div class="num" id="days">19</div>
+      <b id="dlab">days until Christmas</b>
+      <span class="when" id="dwhen">Friday, 25 December</span>
+      <div class="adv"><p id="advl">Advent calendar</p><div class="cells" id="cells"></div></div>
+    </div>
+  </div>
+</header>
+
+<div class="scene" id="scene" title="Click for magic">
+<svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A snowy Christmas night: a village with a church, a big decorated Christmas tree, a snowman, the Star of Bethlehem and Santa's sleigh in the sky">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2620"/><stop offset=".72" stop-color="#18493c"/><stop offset="1" stop-color="#2c6251"/></linearGradient>
+  <radialGradient id="halo"><stop offset="0" stop-color="#fff2c4" stop-opacity=".6"/><stop offset=".35" stop-color="#fff2c4" stop-opacity=".16"/><stop offset="1" stop-color="#fff2c4" stop-opacity="0"/></radialGradient>
+  <radialGradient id="ball" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c6d8d0"/></radialGradient>
+  <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfeae5"/><stop offset="1" stop-color="#b6ccc3"/></linearGradient>
+  <linearGradient id="front" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdfefd"/><stop offset="1" stop-color="#f3f6f2"/></linearGradient>
+  <g id="pine"><rect x="-3" y="10" width="6" height="10"/><path d="M0-62 13-36H7L20-12H11L26 14H-26L-11-12H-20L-7-36H-13Z"/><path d="M0-62 5-52 0-49-5-52Z" fill="#e9f1ed"/></g>
+  <g id="deer">
+    <path d="M-14 6-20 20M-8 7-4 20M10 7 6 20M15 5 22 19" stroke="#6b4329" stroke-width="3" stroke-linecap="round"/>
+    <ellipse rx="20" ry="9" fill="#8a5a3b"/><circle cx="-20" cy="-3" r="3" fill="#fff"/>
+    <path d="M13-4 23-18 30-15 21-1Z" fill="#8a5a3b"/><ellipse cx="30" cy="-19" rx="8" ry="5" fill="#8a5a3b"/>
+    <path d="M27-23 24-33M24-30 19-34M30-23 33-33M32-29 37-32" stroke="#d9b98c" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</defs>
+<rect width="1200" height="460" fill="url(#sky)"/>
+<g id="stars"></g>
+<circle cx="1070" cy="88" r="95" fill="url(#halo)"/><circle cx="1070" cy="88" r="30" fill="#fbf1cf"/><circle cx="1060" cy="80" r="6" fill="#ecdcab"/><circle cx="1081" cy="99" r="4" fill="#ecdcab"/>
+<g transform="translate(420 92)"><circle r="130" fill="url(#halo)"/><g class="bstar"><path fill="#fff6d8" d="M0-70 7-7 46 0 7 7 0 80-7 7-46 0-7-7Z"/><path fill="#fff6d8" opacity=".75" transform="rotate(45) scale(.42)" d="M0-70 7-7 46 0 7 7 0 80-7 7-46 0-7-7Z"/><circle r="5" fill="#fff"/></g></g>
+<path d="M0 300C150 250 300 280 420 265 560 248 700 290 860 262 1000 240 1100 270 1200 255V460H0Z" fill="#2f5e51"/>
+<g id="farp" fill="#1b4538"></g>
+<path d="M0 362C180 326 360 330 540 342 740 356 900 318 1200 330V460H0Z" fill="url(#mid)"/>
+<g>
+  <rect x="468" y="322" width="46" height="32" fill="#8d3b2f"/><rect x="492" y="322" width="22" height="32" fill="#6f2d24"/>
+  <path d="M460 325 491 298 522 325Z" fill="#eef4f1"/><path d="M491 298 522 325H491Z" fill="#c9dad3"/>
+  <rect class="win" x="476" y="331" width="10" height="10" fill="#f2c14e"/><rect x="497" y="337" width="9" height="17" fill="#3a2a24"/>
+  <rect x="540" y="314" width="50" height="40" fill="#d8cdb6"/><rect x="566" y="314" width="24" height="40" fill="#b9ad95"/>
+  <path d="M535 316 565 292 595 316Z" fill="#eef4f1"/>
+  <rect x="584" y="282" width="22" height="72" fill="#cfc3aa"/><rect x="595" y="282" width="11" height="72" fill="#ada188"/>
+  <path d="M580 284 595 256 610 284Z" fill="#eef4f1"/><path d="M595 256 610 284H595Z" fill="#c9dad3"/>
+  <path d="M595 238V256M589 245H601" stroke="#f2c14e" stroke-width="2.5"/>
+  <path class="win" d="M552 354V334a7 7 0 0 1 14 0V354Z" fill="#f2c14e"/><circle class="win" cx="595" cy="300" r="5" fill="#f2c14e" style="animation-delay:-1s"/>
+  <rect x="622" y="330" width="38" height="26" fill="#a2513c"/><rect x="641" y="330" width="19" height="26" fill="#83402f"/>
+  <path d="M615 332 641 312 667 332Z" fill="#eef4f1"/><path d="M641 312 667 332H641Z" fill="#c9dad3"/>
+  <rect class="win" x="628" y="337" width="9" height="9" fill="#f2c14e" style="animation-delay:-2s"/><rect class="win" x="646" y="337" width="9" height="9" fill="#f2c14e" style="animation-delay:-3s"/>
+</g>
+<g id="midp" fill="#0f3a2f"></g>
+<path d="M0 418C240 396 520 410 760 404 960 398 1080 388 1200 396V460H0Z" fill="url(#front)"/>
+<ellipse cx="304" cy="421" rx="38" ry="5" fill="#cddcd5"/>
+<path d="M281 344 252 326M319 344 346 322" stroke="#5b3a24" stroke-width="3" stroke-linecap="round"/>
+<circle cx="300" cy="392" r="30" fill="url(#ball)"/><circle cx="300" cy="346" r="21" fill="url(#ball)"/><circle cx="300" cy="313" r="15" fill="url(#ball)"/>
+<circle cx="300" cy="340" r="2.5" fill="#12201c"/><circle cx="300" cy="352" r="2.5" fill="#12201c"/>
+<rect x="284" y="324" width="32" height="7" rx="3" fill="#c4243a"/><rect x="306" y="327" width="7" height="17" rx="2" fill="#a3172a"/>
+<rect x="288" y="284" width="24" height="20" rx="2" fill="#12201c"/><rect x="282" y="301" width="36" height="5" rx="2" fill="#12201c"/><rect x="288" y="296" width="24" height="4" fill="#c4243a"/>
+<circle cx="295" cy="310" r="2" fill="#12201c"/><circle cx="305" cy="310" r="2" fill="#12201c"/><path d="M300 314 317 318 300 320Z" fill="#f08a24"/>
+<ellipse cx="830" cy="414" rx="132" ry="9" fill="#cddcd5"/>
+<rect x="808" y="392" width="26" height="24" fill="#5b3a24"/><rect x="821" y="392" width="13" height="24" fill="#47301f"/>
+<g id="tree"></g>
+<g id="lights"></g>
+<g transform="translate(820 98)"><circle r="58" fill="url(#halo)"/><g class="tstar"><polygon fill="#f2c14e" stroke="#fff3c4" stroke-width="1.5" points="0,-22 5.3,-7.3 20.9,-6.8 8.6,2.8 12.9,17.8 0,9 -12.9,17.8 -8.6,2.8 -20.9,-6.8 -5.3,-7.3"/></g></g>
+<rect x="724" y="394" width="40" height="26" fill="#c4243a"/><rect x="741" y="394" width="6" height="26" fill="#f2c14e"/><rect x="724" y="403" width="40" height="6" fill="#f2c14e"/><ellipse cx="737" cy="391" rx="8" ry="4" fill="#f2c14e"/><ellipse cx="752" cy="391" rx="8" ry="4" fill="#f2c14e"/>
+<rect x="878" y="390" width="34" height="30" fill="#3f9ad6"/><rect x="892" y="390" width="6" height="30" fill="#fff"/><rect x="878" y="401" width="34" height="6" fill="#fff"/>
+<rect x="912" y="404" width="26" height="17" fill="#f2c14e"/><rect x="922" y="404" width="5" height="17" fill="#c4243a"/>
+<g transform="translate(560 40) scale(.7)"><g class="fly"><g class="bob">
+  <circle cx="-14" cy="-4" r="2.6" fill="#f2c14e"/><circle cx="-30" cy="0" r="2" fill="#f2c14e" opacity=".7"/><circle cx="-46" cy="-6" r="1.6" fill="#f2c14e" opacity=".5"/><circle cx="-62" cy="-2" r="1.2" fill="#f2c14e" opacity=".3"/>
+  <path d="M34-24 205-24M60-8 130-8" stroke="#f2c14e" stroke-width="1.3"/>
+  <use href="#deer" x="150" y="0"/><use href="#deer" x="210" y="-6"/>
+  <circle cx="248" cy="-25" r="9" fill="#ff3b3b" opacity=".3"/><circle cx="248" cy="-25" r="3.6" fill="#ff3b3b"/>
+  <circle cx="8" cy="-20" r="11" fill="#8a6a3b"/>
+  <circle cx="26" cy="-22" r="12" fill="#c4243a"/><circle cx="28" cy="-36" r="7" fill="#f6d0b1"/><path d="M21-34Q28-20 35-34Z" fill="#fff"/>
+  <path d="M21-40 35-40 42-52Z" fill="#c4243a"/><rect x="20" y="-42" width="16" height="4" rx="2" fill="#fff"/><circle cx="42" cy="-52" r="3" fill="#fff"/>
+  <path d="M0-14H58Q66-14 64-4L60 6H6Q-4 6-4-4Z" fill="#c4243a"/><path d="M2-10H58" stroke="#f2c14e" stroke-width="2"/>
+  <path d="M10 6V14M50 6V14M-8 14H66Q78 14 76 4" stroke="#f2c14e" stroke-width="3" fill="none" stroke-linecap="round"/>
+</g></g></g>
+</svg>
+</div>
+
+<section class="tlb" id="timeline">
+  <div class="band" style="padding-bottom:24px"><div class="wrap">
+    <h2>20 dates that made Christmas</h2>
+    <p class="lead">Each light on this garland is one date from the timeline. Scroll down and watch the lights turn on! The dates with a flag are about Christmas in Ukraine.</p>
+  </div></div>
+  <nav class="chips" id="chips" aria-label="Dates"></nav>
+  <div class="band"><div class="tl" id="tl"></div></div>
+</section>
+
+<section class="facts band" id="facts">
+  <div class="wrap"><h2>Fun facts</h2><p class="lead">Little surprises about Christmas from Ukraine and around the world. Move your mouse over a gift tag!</p></div>
+  <div class="tags" id="tags"></div>
+</section>
+
+<section class="band" id="quiz">
+  <div class="wrap">
+    <div class="qhead">
+      <div><h2>Quick quiz</h2><p class="lead">Eight questions about the timeline. Can you get them all right?</p></div>
+      <div class="score"><span class="sc" id="sc">0 / 8</span><button type="button" class="btn ghost sm" id="reset">Start again</button></div>
+    </div>
+    <div class="qs" id="qs"></div>
+    <p class="final" id="final" aria-live="polite"></p>
+  </div>
+</section>
+
+<footer class="foot band">
+  <div class="fgrid">
+    <div><p class="big">Merry Christmas! Веселого Різдва!</p><p>An English project about the history of Christmas, December 2026.</p></div>
+    <a class="btn ghost sm" href="#top">Back to the top</a>
+  </div>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://www.history.com/topics/holidays/history-of-christmas">History.com: History of Christmas</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Chronograph_of_354">Wikipedia: Chronograph of 354</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Shchedryk_(song)">Wikipedia: Shchedryk</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Silent_Night">Wikipedia: Silent Night</a></li>
+    <li><a href="https://www.nps.gov/whho/learn/historyculture/1923-national-christmas-tree.htm">National Park Service: the 1923 National Christmas Tree</a></li>
+    <li><a href="https://www.worldhistory.org/trans/uk/2-1893/">World History Encyclopedia: Різдво впродовж століть</a></li>
+  </ul></details>
+</footer>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script>
+{
+const T=[
+{e:"Long ago"},
+{d:"IV c. BC",s:"to 6 BC · Rome",t:"Winter festivals before Christmas",p:"Long before Christmas, people already had winter holidays. In December the days are very short and dark, so people lit fires and candles and waited for the sun to come back. In Rome there was a big December festival called Saturnalia. People ate a lot, sang songs and gave small presents to their friends. Later, some of these traditions became part of Christmas.",f:"The Romans decorated their homes with green branches in winter. We still do it with fir trees today!"},
+{d:"6–4 BC",s:"Bethlehem",t:"Jesus is born",p:"Jesus was born in Bethlehem, a small town in Judea. His mother was Mary. The Bible says there was no room for the family in the inn, so baby Jesus slept in a manger, a box for animal food. Shepherds came to see the baby, and wise men followed a bright star to find him.",f:"Jesus was probably born a few years “before Christ”! In 525 a monk counted the years from his birth, but he made a small mistake."},
+{e:"The first Christmases"},
+{d:"336",s:"Rome",t:"The first Christmas on 25 December",p:"This is the first time we know that Christians in Rome celebrated the birthday of Jesus on 25 December. At that time the emperor was Constantine, the first Roman emperor who became a Christian. Before this, Christians had different dates for the holiday, or didn’t celebrate it at all.",f:"The Bible doesn’t say when Jesus was born. Nobody knows his real birthday!"},
+{d:"354",s:"Rome",t:"Christmas in a book",p:"In 354 a rich Roman man called Valentinus got a beautiful calendar book as a present. In this book, next to 25 December, there are the words “Christ was born in Bethlehem of Judea”. It is the oldest written record of Christmas, and it tells us about the Christmas of 336.",f:"This book is called the Chronograph of 354. It also has pictures of the months and the days of the week."},
+{d:"431",s:"Ephesus",t:"A big church meeting",p:"About 200 bishops met in the city of Ephesus (it is in Turkey today). They decided to call Mary “the Mother of God”. After this meeting, Mary and baby Jesus became more important in church art and songs, and Christmas spread to more and more countries.",f:"Today Ephesus is an old ruin, and many tourists visit it every year."},
+{d:"529",s:"Byzantium",t:"Christmas becomes a day off",p:"Emperor Justinian ruled Byzantium, the eastern part of the Roman Empire. In 529 he started a big book of laws. In these laws Christmas became an official holiday: people didn’t work and the courts were closed. So Christmas was not only a church holiday any more, it was a holiday for the whole country.",f:"Justinian also built Hagia Sophia, a huge church in Constantinople (now Istanbul)."},
+{e:"Christmas spreads"},
+{d:"988",s:"Kyiv",u:1,t:"Christmas comes to Ukraine",p:"Prince Volodymyr the Great made Kyivan Rus a Christian country. The people of Kyiv were baptised in the river Dnipro. This is how Christmas came to our land. Old winter traditions, like koliadky (carols) and the didukh, mixed with the new Christian holiday, and they are still alive today.",f:"Some Ukrainian carols are older than Christianity in Ukraine. They tell stories about the sun, the moon and the rain."},
+{d:"1223",s:"Greccio, Italy",t:"The first nativity scene",p:"Saint Francis of Assisi wanted people to see the Christmas story with their own eyes. In a cave near the Italian town of Greccio he made the first nativity scene, with a manger, a real ox and a real donkey. People came with candles and sang songs in the night.",f:"In Ukraine people have the vertep: a nativity show with puppets or actors."},
+{d:"1510",s:"Riga, Latvia",t:"The first Christmas tree",p:"In the town square of Riga, merchants put up a fir tree. They decorated it with paper flowers, danced around it, and then burned it! Many people say this was the first decorated Christmas tree in the world. Later, the tradition moved into people’s homes.",f:"Tallinn in Estonia says it had a Christmas tree even earlier, in 1441. The two cities still argue about it!"},
+{d:"1582",s:"Rome",u:1,t:"A new calendar",p:"The old Julian calendar was not exact: it was 10 days late. So Pope Gregory XIII made a new one, the Gregorian calendar. Most countries in Europe started to use it, but the Orthodox Church kept the old one. That’s why for a long time Ukrainians celebrated Christmas on 7 January: it is 25 December in the old calendar.",f:"Today the difference between the two calendars is 13 days, not 10."},
+{e:"Bans, carols and books"},
+{d:"XVII c.",s:"England, America",t:"Christmas is banned!",p:"The Puritans in England thought Christmas was too wild: too much food, too much drink and too many parties. In 1647 Parliament banned Christmas. Shops had to stay open and people had to work. Christmas came back in 1660, when a new king came to the throne.",f:"In Boston (America) Christmas was also illegal, from 1659 to 1681. If you celebrated, you paid 5 shillings."},
+{d:"XVIII c.",s:"Europe",u:1,t:"Carols, trees and vertep",p:"Many famous English carols were written in this century, for example “Joy to the World” (1719) and “Hark! The Herald Angels Sing” (1739). In Germany more and more families put a Christmas tree in their homes. In Ukraine the vertep, a puppet theatre with the Christmas story, became very popular.",f:"The oldest Ukrainian vertep play that we have is from 1770. It comes from the village of Sokyryntsi."},
+{d:"1818",s:"Oberndorf, Austria",t:"“Silent Night” is born",p:"On Christmas Eve, in a small church in the Austrian village of Oberndorf, people heard a new song for the first time: “Stille Nacht” (“Silent Night”). The priest Joseph Mohr wrote the words, and the teacher Franz Gruber wrote the music. They sang it with a guitar.",f:"Today people sing “Silent Night” in about 300 languages."},
+{d:"1843",s:"London",t:"A Christmas book and the first card",p:"Charles Dickens wrote “A Christmas Carol”, a story about Scrooge, an old man who hates Christmas. Three ghosts visit him in the night, and in the morning he becomes kind and happy. In the same year Henry Cole made the first Christmas cards.",f:"Henry Cole was too busy to write letters to all his friends, so he printed 1,000 cards."},
+{e:"The 20th century"},
+{d:"1916",s:"Kyiv",u:1,b:1,t:"“Shchedryk”",p:"The Ukrainian composer Mykola Leontovych made the song “Shchedryk”. It is about a little swallow that flies into the house and promises a happy, rich new year. Students of Kyiv University sang it for the first time in December 1916. Later, in America, it got English words and a new name: “Carol of the Bells”.",f:"You can hear “Carol of the Bells” in the film “Home Alone”."},
+{d:"1923",s:"Washington, USA",t:"A tree for the whole country",p:"US President Calvin Coolidge lit the first National Christmas Tree near the White House. It was a big fir tree from Vermont with 2,500 electric lights in red, white and green. Since then, the American president lights a big Christmas tree every year.",f:"The tree was about 14 metres tall, as tall as a five-floor building."},
+{d:"1929",s:"USSR",u:1,t:"No Christmas in the USSR",p:"The Soviet government was against religion. In 1929 Christmas became a normal working day, and Christmas trees were forbidden. Many Ukrainian families celebrated Christmas secretly at home, with closed curtains, and sang carols very quietly.",f:"In 1935 the tree came back, but as a New Year tree with a red star on top. That’s why New Year is still so big in Ukraine."},
+{e:"Christmas in Ukraine today"},
+{d:"1991",s:"Ukraine",u:1,t:"Free to celebrate again",p:"Ukraine became an independent country. Now people could go to church and celebrate Christmas without fear. In independent Ukraine, Christmas (7 January) is an official day off, and old traditions like vertep, koliadky and the didukh came back to the streets and homes.",f:"Ukraine became independent on 24 August 1991."},
+{d:"2017",s:"Ukraine",u:1,t:"Two Christmas days",p:"The Ukrainian Parliament made 25 December an official holiday too. Now Ukraine had two days off for Christmas: 25 December and 7 January. Some families celebrated on the first day, some on the second, and some celebrated both!"},
+{d:"2023",s:"Ukraine",u:1,t:"Christmas on 25 December",p:"Ukraine moved Christmas to 25 December, like most of Europe. The Orthodox Church of Ukraine and the Greek Catholic Church started to use a new calendar. 7 January is not a holiday any more. For many Ukrainians, this is a way to say goodbye to Russian traditions.",f:"Now the Holy Supper is on 24 December. Families wait for the first star in the sky, and then they start to eat."}
+];
+const F=[
+["Xmas","X is the Greek letter chi, the first letter of “Christ” in Greek (Χριστός). So “Xmas” is just a short way to write “Christmas”."],
+["Spiders","A Ukrainian legend tells about a poor family with no decorations for their tree. In the night a spider covered the tree with webs, and in the morning the sun turned them into silver and gold. That’s why Ukrainians hang little spider decorations, pavuchky."],
+["Space","In December 1965 two astronauts on Gemini 6 played “Jingle Bells” on a tiny harmonica and some little bells. It was the first song played in space!"],
+["Santa","People often say Coca-Cola made Santa red. Not true! Artists drew him in red before. But Coca-Cola adverts from 1931 made the happy, fat Santa famous all over the world."],
+["12 dishes","On Christmas Eve Ukrainian families eat 12 dishes, one for each apostle. There is no meat. The most important dish is kutia: wheat with honey, poppy seeds and nuts."],
+["KFC","In Japan many families eat fried chicken from KFC for Christmas. It all started with an advert in 1974. People order their chicken weeks before!"],
+["Oslo","Every year since 1947, the city of Oslo in Norway sends a big Christmas tree to London. It says “thank you” for British help in the Second World War."],
+["Didukh","Didukh means “grandfather”. It is a big bunch of wheat that Ukrainians put in the house at Christmas. It is a symbol of the family’s ancestors and of a good harvest."]
+];
+const Q=[
+{q:"When did Christians in Rome first celebrate Christmas on 25 December?",o:["In 336","In 988","In 1843"],a:0,x:"336 is the first Christmas on 25 December that we know about."},
+{q:"Who made the first nativity scene in 1223?",o:["Charles Dickens","Saint Francis of Assisi","Pope Gregory XIII"],a:1,x:"Saint Francis made it in a cave, with a real ox and a real donkey."},
+{q:"Where was the first decorated Christmas tree in 1510?",o:["Kyiv","London","Riga"],a:2,x:"Riga, Latvia. But Tallinn says it had a tree in 1441!"},
+{q:"Why did Ukrainians celebrate Christmas on 7 January for a long time?",o:["Because of the old Julian calendar","Because Santa was late","Because of the cold weather"],a:0,x:"7 January in our calendar is 25 December in the old Julian calendar."},
+{q:"Which song did Mykola Leontovych make?",o:["“Silent Night”","“Shchedryk”","“Jingle Bells”"],a:1,x:"“Shchedryk” became famous in English as “Carol of the Bells”."},
+{q:"What happened in England in 1647?",o:["The first Christmas card","Christmas became a day off","Christmas was banned"],a:2,x:"The Puritans banned Christmas. It came back in 1660."},
+{q:"When did Ukraine move Christmas to 25 December?",o:["In 2023","In 1991","In 2017"],a:0,x:"In 2023. Before that, Ukrainians mostly celebrated on 7 January."},
+{q:"What was the first song played in space?",o:["“Carol of the Bells”","“Silent Night”","“Jingle Bells”"],a:2,x:"Astronauts played “Jingle Bells” in December 1965."}
+];
+const $=id=>document.getElementById(id);
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const STAR='<svg viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-9 2.2-2.2 9 0 2.2 2.2 0 9-2.2 2.2-9 0-2.2-2.2Z"/></svg>';
+const UA='<span class="ua"><svg viewBox="0 0 3 2" aria-hidden="true"><rect width="3" height="1" fill="#0057b7"/><rect y="1" width="3" height="1" fill="#ffd700"/></svg>Ukraine</span>';
+const BELL='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5a1.5 1.5 0 0 1 1.5 1.5v.7A6 6 0 0 1 18 10.5V14l2 3H4l2-3v-3.5a6 6 0 0 1 4.5-5.8V4A1.5 1.5 0 0 1 12 2.5z"/><circle cx="12" cy="19.5" r="2.2"/></svg>';
+const COLS=["#e8364a","#f2b632","#2f9e6b","#3f9ad6"];
+const items=T.filter(x=>!x.e);
+let k=0;
+$("tl").innerHTML=T.map(x=>{
+  if(x.e) return `<div class="era"><span>${x.e}</span></div>`;
+  const i=k++;
+  return `<article class="it${i%2?" r":""}" id="d${i}" style="--c:${COLS[i%4]};--rot:${i%2?9:-9}deg"><div class="dt">${x.d}<small>${x.s}</small></div><span class="bulb" aria-hidden="true"></span><div class="cd">${x.u?UA:""}<h3>${x.t}</h3><p>${x.p}</p>${x.b?`<p><button type="button" class="btn gold sm" id="bells2" data-bells data-t="Listen to the melody">${BELL}<span>Listen to the melody</span></button></p>`:""}${x.f?`<div class="fact">${STAR}<div><b>Did you know?</b> ${x.f}</div></div>`:""}</div></article>`;
+}).join("");
+$("chips").innerHTML=items.map((x,i)=>`<a href="#d${i}" id="c${i}">${x.d}</a>`).join("");
+$("tags").innerHTML=F.map((f,i)=>`<div class="tg" style="--r:${[-2.5,2,-1.5,3,2.5,-2,1.5,-3][i]}deg;--dl:${-i*.7}s"><div class="tag"><b>${f[0]}</b><p>${f[1]}</p></div></div>`).join("");
+
+/* countdown + advent */
+const now=new Date();let y=now.getFullYear();
+const t0=Date.UTC(y,now.getMonth(),now.getDate());let t1=Date.UTC(y,11,25);
+if(t0>t1){y++;t1=Date.UTC(y,11,25)}
+const dl=Math.round((t1-t0)/864e5);
+$("days").textContent=dl;
+$("dlab").textContent=dl===0?"It’s Christmas today!":dl===1?"day until Christmas":"days until Christmas";
+$("dwhen").textContent=new Date(y,11,25).toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+const ad=now.getMonth()===11?Math.min(now.getDate(),25):0;
+$("advl").textContent=ad>0&&ad<25?`Advent calendar: day ${ad} of 24`:"Advent calendar";
+$("cells").innerHTML=Array.from({length:24},(_,i)=>`<i class="${i+1<ad?"f":i+1===ad?"t":""}">${i+1}</i>`).join("");
+
+/* garland lights, active chip, progress */
+const its=[...document.querySelectorAll(".it")],chips=$("chips");
+if("IntersectionObserver" in window){
+  const ioOn=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");ioOn.unobserve(e.target)}}),{rootMargin:"0px 0px -22% 0px"});
+  const ioAct=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const i=e.target.id.slice(1);chips.querySelectorAll("a.act").forEach(a=>a.classList.remove("act"));const a=$("c"+i);if(a){a.classList.add("act");chips.scrollTo({left:a.offsetLeft-chips.clientWidth/2+a.offsetWidth/2,behavior:RM?"auto":"smooth"})}}),{rootMargin:"-40% 0px -55% 0px"});
+  its.forEach(el=>{ioOn.observe(el);ioAct.observe(el)});
+}else its.forEach(el=>el.classList.add("on"));
+const tl=$("tl");let pq=0;
+const prog=()=>{pq=0;const r=tl.getBoundingClientRect();tl.style.setProperty("--p",Math.min(1,Math.max(0,(innerHeight*.6-r.top)/r.height)).toFixed(4))};
+addEventListener("scroll",()=>{if(!pq)pq=requestAnimationFrame(prog)},{passive:true});
+addEventListener("resize",prog);prog();
+
+/* quiz */
+let ans={};
+const H=window.claude&&window.claude.hot;
+const qs=$("qs");
+const applyQ=i=>{const it=Q[i],c=ans[i];if(c==null)return;it.o.forEach((_,j)=>{const b=$(`q${i}o${j}`);b.disabled=true;b.classList.add(j===it.a?"ok":j===c?"no":"dim")});$(`x${i}`).textContent=(c===it.a?"Correct! ":"Not quite. ")+it.x};
+const score=()=>{const n=Object.keys(ans).length,s=Q.reduce((t,it,i)=>t+(ans[i]===it.a?1:0),0);$("sc").textContent=`${s} / ${Q.length}`;$("final").textContent=n<Q.length?"":s===Q.length?"Perfect! You are a real Christmas history expert!":s>=5?`Great job! ${s} out of ${Q.length}. Merry Christmas!`:`You got ${s} out of ${Q.length}. Read the timeline again and try once more!`;return[n,s]};
+const renderQ=()=>{qs.innerHTML=Q.map((it,i)=>`<div class="q"><h3>${i+1}. ${it.q}</h3>${it.o.map((o,j)=>`<button type="button" class="op" id="q${i}o${j}" data-q="${i}" data-o="${j}">${o}</button>`).join("")}<p class="ex" id="x${i}"></p></div>`).join("");Q.forEach((_,i)=>applyQ(i));score()};
+
+/* snow + sparkles */
+const cv=$("fx"),cx=cv.getContext("2d");let W=0,Hh=0,raf=0,mode=RM?0:1;const fl=[],ps=[];
+const size=()=>{const d=Math.min(2,devicePixelRatio||1);W=innerWidth;Hh=innerHeight;cv.width=W*d;cv.height=Hh*d;cx.setTransform(d,0,0,d,0,0)};
+size();addEventListener("resize",size);
+const mk=()=>{const r=.8+Math.random()*2.4;return{x:Math.random()*W,y:Math.random()*Hh,r,vy:.3+r*.35+Math.random()*.4,vx:-.25+Math.random()*.5,ph:Math.random()*6.3}};
+const tick=()=>{raf=0;cx.clearRect(0,0,W,Hh);
+  if(fl.length){cx.fillStyle="rgba(255,255,255,.88)";cx.beginPath();for(const f of fl){f.ph+=.02;f.y+=f.vy;f.x+=f.vx+Math.sin(f.ph)*.35;if(f.y>Hh+6){f.y=-6;f.x=Math.random()*W}if(f.x<-6)f.x=W+6;else if(f.x>W+6)f.x=-6;cx.moveTo(f.x+f.r,f.y);cx.arc(f.x,f.y,f.r,0,6.283)}cx.fill()}
+  for(let i=ps.length-1;i>=0;i--){const p=ps[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.14;p.vx*=.985;p.l--;if(p.l<=0){ps.splice(i,1);continue}
+    cx.globalAlpha=Math.min(1,p.l/30);cx.fillStyle=p.c;
+    if(p.s){cx.save();cx.translate(p.x,p.y);cx.rotate(p.a+=.12);cx.fillRect(-p.z/2,-p.z/2,p.z,p.z);cx.restore()}else{cx.beginPath();cx.arc(p.x,p.y,p.z/2,0,6.283);cx.fill()}}
+  cx.globalAlpha=1;if((fl.length||ps.length)&&!document.hidden)raf=requestAnimationFrame(tick)};
+const go=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)go()});
+const SNOW=["Snow: off","Snow: on","Snow: blizzard"];
+const setSnow=m=>{mode=m;const n=[0,110,300][m];while(fl.length<n)fl.push(mk());fl.length=n;$("snowBtn").lastElementChild.textContent=SNOW[m];go()};
+$("snowBtn").addEventListener("click",()=>setSnow((mode+1)%3));
+setSnow(mode);
+const PC=["#f2c14e","#ff4d5e","#ffffff","#5fd39a"];
+const burst=(x,y,n)=>{if(RM)n=Math.ceil(n/3);for(let i=0;i<n;i++){const a=Math.random()*6.283,sp=2+Math.random()*5;ps.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-2.5,l:45+Math.random()*45,c:PC[i%4],z:3+Math.random()*4,s:Math.random()<.5,a:Math.random()*3})}go()};
+
+/* bells (Web Audio) */
+let AC=null,master=null,playing=false,timers=[];
+const getA=()=>{try{if(!AC){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;AC=new A()}if(AC.state==="suspended")AC.resume();return AC}catch(e){return null}};
+const bell=(t,f,v,dur,out)=>{[[1,1],[2.01,.45],[2.98,.3],[4.16,.18],[5.43,.1]].forEach(([m,g],i)=>{const o=AC.createOscillator(),gn=AC.createGain();o.type="sine";o.frequency.value=f*m;gn.gain.setValueAtTime(.0001,t);gn.gain.exponentialRampToValueAtTime(v*g,t+.008);gn.gain.exponentialRampToValueAtTime(.0001,t+dur/(1+i*.7));o.connect(gn);gn.connect(out);o.start(t);o.stop(t+dur+.05)})};
+const scene=$("scene");
+const label=()=>document.querySelectorAll("[data-bells]").forEach(b=>{b.lastElementChild.textContent=playing?"Stop the bells":b.dataset.t});
+const stopBells=()=>{timers.forEach(clearTimeout);timers=[];if(master&&AC)master.gain.setTargetAtTime(0,AC.currentTime,.05);playing=false;label()};
+const N={G3:196,G4:392,A4:440,Bb4:466.16,C5:523.25,D5:587.33,G5:783.99};
+const playBells=()=>{if(playing){stopBells();return}const a=getA();if(!a)return;playing=true;label();
+  master=a.createGain();master.gain.value=.22;master.connect(a.destination);
+  const q=.3,base=[["Bb4",q],["A4",q/2],["Bb4",q/2],["G4",q]],up=["D5","C5","D5","Bb4"];let t=a.currentTime+.08;
+  for(let b=0;b<12;b++){let tt=t;base.forEach(([n,d],i)=>{bell(tt,N[n],.5,1.4,master);if(b>=4)bell(tt,N[up[i]],.3,1.4,master);tt+=d});if(b>=8)bell(t,N.G3,.42,2.2,master);
+    const ms=(t-a.currentTime)*1000;timers.push(setTimeout(()=>{scene.classList.add("ding");setTimeout(()=>scene.classList.remove("ding"),170)},ms));t+=q*3}
+  ["G3","G4","Bb4","D5","G5"].forEach(n=>bell(t,N[n],.36,3.4,master));
+  timers.push(setTimeout(()=>{const r=scene.getBoundingClientRect();burst(r.left+r.width*.68,r.top+r.height*.3,60)},(t-a.currentTime)*1000));
+  timers.push(setTimeout(()=>{playing=false;label()},(t-a.currentTime+3)*1000))};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-bells]");if(b){e.stopPropagation();playBells()}});
+const chime=f=>{const a=getA();if(!a)return;const g=a.createGain();g.gain.value=.2;g.connect(a.destination);bell(a.currentTime+.01,f,.5,1.6,g)};
+const NOTES=[392,466.16,523.25,587.33,698.46,783.99];
+scene.addEventListener("click",e=>{burst(e.clientX,e.clientY,38);chime(NOTES[Math.floor(Math.random()*NOTES.length)])});
+
+qs.addEventListener("click",e=>{const b=e.target.closest(".op");if(!b||b.disabled)return;const i=+b.dataset.q,j=+b.dataset.o;ans[i]=j;applyQ(i);const[n,s]=score();const r=b.getBoundingClientRect();
+  if(j===Q[i].a){burst(r.left+r.width/2,r.top+r.height/2,24);chime(NOTES[(i+2)%NOTES.length])}
+  if(n===Q.length){const f=$("final").getBoundingClientRect();burst(innerWidth/2,f.top,s>=5?90:30);if(s>=5)[0,.15,.3,.45].forEach((d,k2)=>setTimeout(()=>chime(NOTES[k2+2]),d*1000))}});
+$("reset").addEventListener("click",()=>{ans={};renderQ()});
+const boot=d=>{ans=(d&&d.ans)||{};renderQ()};
+if(H&&H.ready)H.ready(boot);else boot((H&&H.data)||{});
+if(H&&H.snapshot)H.snapshot(()=>({ans}));
+
+/* scene: stars, pines, tree */
+try{
+  let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  let s="";for(let i=0;i<95;i++){const x=rnd()*1200,yy=rnd()*250;if(Math.hypot(x-1070,yy-88)<48)continue;s+=`<circle class="tw" cx="${x.toFixed(1)}" cy="${yy.toFixed(1)}" r="${(.5+rnd()*1.3).toFixed(2)}" style="animation-delay:${(-rnd()*4).toFixed(2)}s;animation-duration:${(2+rnd()*3).toFixed(2)}s"/>`}
+  $("stars").innerHTML=s;
+  s="";for(let x=8;x<1200;x+=22+rnd()*26){if(x>370&&x<700)continue;s+=`<use href="#pine" transform="translate(${x.toFixed(1)} ${(312+rnd()*12).toFixed(1)}) scale(${(.45+rnd()*.25).toFixed(2)})"/>`}
+  $("farp").innerHTML=s;
+  s="";[[30,230],[950,1180]].forEach(([a,b])=>{for(let x=a;x<b;x+=30+rnd()*28)s+=`<use href="#pine" transform="translate(${x.toFixed(1)} ${(362+rnd()*18).toFixed(1)}) scale(${(.85+rnd()*.5).toFixed(2)})"/>`});
+  $("midp").innerHTML=s;
+  const cxT=820,tiers=[[300,395,118],[228,322,96],[160,250,74],[104,180,50]];
+  let tr="",li="";const LC=["#ff4d5e","#ffd45c","#6fd3ff","#ffffff","#7cfc9a"];let n=0;
+  tiers.forEach(([top,bot,w])=>{
+    tr+=`<path d="M${cxT} ${top}L${cxT+w} ${bot}Q${cxT} ${bot+18} ${cxT-w} ${bot}Z" fill="#175a45"/><path d="M${cxT} ${top}L${cxT+w} ${bot}Q${cxT+w*.5} ${bot+13} ${cxT} ${bot+17}Z" fill="#0e3f31"/><path d="M${cxT} ${top}L${cxT-w} ${bot}" stroke="#46a07c" stroke-width="3" stroke-linecap="round" opacity=".7"/><path d="M${cxT-w} ${bot}Q${cxT-w*.6} ${bot-9} ${cxT-w*.35} ${bot+8}" stroke="#eef4f1" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+    const y0=top+(bot-top)*.55,p0=[cxT-w*.5,y0],p1=[cxT,bot+4],p2=[cxT+w*.5,y0];
+    li+=`<path d="M${p0}Q${p1} ${p2}" stroke="#f2c14e" stroke-width="1.2" fill="none" opacity=".55"/>`;
+    for(let j=1;j<8;j++){const t=j/8,u=1-t,x=u*u*p0[0]+2*u*t*p1[0]+t*t*p2[0],yy=u*u*p0[1]+2*u*t*p1[1]+t*t*p2[1];li+=`<circle class="lt" cx="${x.toFixed(1)}" cy="${yy.toFixed(1)}" r="3.4" fill="${LC[n++%5]}" style="animation-delay:${(-rnd()*1.6).toFixed(2)}s"/>`}
+  });
+  [[748,382,8,"#d62f3f"],[892,378,8,"#f2c14e"],[842,345,7,"#4aa3df"],[776,300,7,"#f2c14e"],[870,295,6,"#d62f3f"],[806,238,6,"#d62f3f"],[840,175,5,"#4aa3df"]].forEach(([x,yy,r,c])=>{li+=`<rect x="${x-2}" y="${yy-r-3}" width="4" height="4" fill="#f2c14e"/><circle cx="${x}" cy="${yy}" r="${r}" fill="${c}"/><circle cx="${x-r*.35}" cy="${yy-r*.35}" r="${r*.3}" fill="#fff" opacity=".8"/>`});
+  $("tree").innerHTML=tr;$("lights").innerHTML=li;
+}catch(e){}
+}
+</script>
+</body>
+</html>
