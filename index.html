@@ -53,6 +53,13 @@ h1{font-weight:900;font-size:clamp(46px,6.8vw,92px);line-height:1;margin:0 0 18p
 .cells i{font:800 13px/26px Nunito,sans-serif;font-style:normal;text-align:center;border-radius:6px;border:1px solid #2f6656;color:var(--mute)}
 .cells i.f{background:var(--gold);border-color:var(--gold);color:#2a2005}
 .cells i.t{background:var(--red);border-color:var(--red);color:#fff}
+.side{display:grid;gap:14px}
+.qr{display:flex;align-items:center;gap:18px;background:var(--night2);border:1px solid var(--line);border-radius:22px;padding:14px 22px 14px 14px}
+.qr a{position:relative;z-index:41;flex:none;display:block;width:112px;border-radius:12px;overflow:hidden;transition:transform .15s}
+.qr a:hover{transform:translateY(-2px)}
+.qrimg{display:block;width:100%;height:auto}
+.qr b{display:block;font:700 22px/1.15 Fraunces,Georgia,serif;color:var(--cream);margin-bottom:4px;font-variation-settings:"SOFT" 100}
+.qr p{margin:0;font-size:15px;line-height:1.45;color:var(--mute)}
 .scene{position:relative;height:clamp(270px,40vw,520px);cursor:pointer;overflow:hidden;background:linear-gradient(var(--night) 60%,var(--snow) 60%);margin-bottom:-1px}
 .scene svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .tw{fill:#fff;animation:tw 3s ease-in-out infinite}
@@ -175,11 +182,17 @@ h1{font-weight:900;font-size:clamp(46px,6.8vw,92px);line-height:1;margin:0 0 18p
       </div>
       <p class="hint">Tip: click the winter picture below for a little magic.</p>
     </div>
+    <div class="side">
     <div class="count" aria-live="polite">
       <div class="num" id="days">19</div>
       <b id="dlab">days until Christmas</b>
       <span class="when" id="dwhen">Friday, 25 December</span>
       <div class="adv"><p id="advl">Advent calendar</p><div class="cells" id="cells"></div></div>
+    </div>
+    <div class="qr">
+      <a href="https://scanned.page/p/V3Qt5d" target="_blank" rel="noopener"><svg class="qrimg" viewBox="-4 -4 37 37" shape-rendering="crispEdges" role="img" aria-label="QR code"><rect x="-4" y="-4" width="37" height="37" fill="#fff"/><path fill="#0b2620" d="M0 0h7v1h-7zM9 0h2v1h-2zM13 0h3v1h-3zM18 0h1v1h-1zM20 0h1v1h-1zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h5v1h-5zM15 1h1v1h-1zM17 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h1v1h-1zM10 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h3v1h-3zM14 3h2v1h-2zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM9 4h2v1h-2zM13 4h3v1h-3zM19 4h2v1h-2zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM11 5h4v1h-4zM16 5h2v1h-2zM20 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h2v1h-2zM18 7h3v1h-3zM0 8h1v1h-1zM6 8h1v1h-1zM8 8h2v1h-2zM14 8h2v1h-2zM17 8h3v1h-3zM21 8h2v1h-2zM25 8h3v1h-3zM1 9h1v1h-1zM3 9h1v1h-1zM5 9h1v1h-1zM14 9h1v1h-1zM19 9h2v1h-2zM23 9h2v1h-2zM26 9h2v1h-2zM0 10h3v1h-3zM5 10h3v1h-3zM9 10h2v1h-2zM17 10h2v1h-2zM20 10h1v1h-1zM22 10h1v1h-1zM0 11h2v1h-2zM7 11h1v1h-1zM11 11h2v1h-2zM14 11h3v1h-3zM20 11h1v1h-1zM22 11h2v1h-2zM25 11h1v1h-1zM0 12h2v1h-2zM5 12h2v1h-2zM10 12h2v1h-2zM13 12h2v1h-2zM17 12h1v1h-1zM19 12h2v1h-2zM22 12h2v1h-2zM28 12h1v1h-1zM0 13h5v1h-5zM11 13h1v1h-1zM13 13h2v1h-2zM19 13h2v1h-2zM22 13h3v1h-3zM27 13h2v1h-2zM0 14h3v1h-3zM6 14h2v1h-2zM13 14h4v1h-4zM18 14h1v1h-1zM20 14h1v1h-1zM23 14h4v1h-4zM0 15h3v1h-3zM5 15h1v1h-1zM7 15h1v1h-1zM10 15h5v1h-5zM16 15h1v1h-1zM19 15h1v1h-1zM21 15h2v1h-2zM24 15h1v1h-1zM26 15h1v1h-1zM28 15h1v1h-1zM2 16h1v1h-1zM4 16h1v1h-1zM6 16h7v1h-7zM14 16h2v1h-2zM17 16h1v1h-1zM25 16h2v1h-2zM0 17h5v1h-5zM7 17h4v1h-4zM12 17h1v1h-1zM16 17h1v1h-1zM19 17h2v1h-2zM22 17h3v1h-3zM26 17h3v1h-3zM0 18h11v1h-11zM13 18h2v1h-2zM16 18h2v1h-2zM19 18h1v1h-1zM22 18h1v1h-1zM25 18h1v1h-1zM28 18h1v1h-1zM0 19h1v1h-1zM3 19h3v1h-3zM8 19h2v1h-2zM11 19h2v1h-2zM14 19h3v1h-3zM18 19h1v1h-1zM24 19h1v1h-1zM0 20h1v1h-1zM2 20h6v1h-6zM9 20h4v1h-4zM16 20h3v1h-3zM20 20h5v1h-5zM26 20h3v1h-3zM8 21h1v1h-1zM13 21h1v1h-1zM16 21h1v1h-1zM20 21h1v1h-1zM24 21h2v1h-2zM0 22h7v1h-7zM9 22h1v1h-1zM12 22h5v1h-5zM19 22h2v1h-2zM22 22h1v1h-1zM24 22h3v1h-3zM0 23h1v1h-1zM6 23h1v1h-1zM9 23h1v1h-1zM11 23h1v1h-1zM13 23h1v1h-1zM19 23h2v1h-2zM24 23h1v1h-1zM27 23h1v1h-1zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM11 24h3v1h-3zM15 24h2v1h-2zM19 24h7v1h-7zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM10 25h4v1h-4zM16 25h1v1h-1zM18 25h1v1h-1zM25 25h3v1h-3zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM10 26h1v1h-1zM14 26h1v1h-1zM21 26h7v1h-7zM0 27h1v1h-1zM6 27h1v1h-1zM11 27h3v1h-3zM15 27h1v1h-1zM18 27h2v1h-2zM21 27h1v1h-1zM23 27h1v1h-1zM25 27h2v1h-2zM28 27h1v1h-1zM0 28h7v1h-7zM8 28h1v1h-1zM11 28h2v1h-2zM18 28h2v1h-2zM21 28h2v1h-2zM24 28h3v1h-3z"/></svg></a>
+      <div><b>Scan me!</b><p>Point your phone camera at the QR code.</p></div>
+    </div>
     </div>
   </div>
 </header>
